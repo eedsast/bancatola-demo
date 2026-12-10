@@ -1529,7 +1529,7 @@
   <div class="section-label">Microservice Modules</div>
   <div class="module-grid">
 
-    <div class="module-card module-card--phase1" style="--card-accent:#16a085;--icon-bg:#e4f7f3;" data-action="show-module" data-module="accounts">
+    <div class="module-card module-card--phase1" style="--card-accent:#16a085;--icon-bg:#e4f7f3;" data-action="show-artifacts" data-module="accounts">
       <div class="card-icon">🏦</div>
       <div class="card-title">Accounts &amp; Deposits</div>
       <div class="card-desc">Transaction &amp; current accounts, savings, overdraft management — and term deposits, fixed deposits, maturity and rollover</div>
@@ -4003,6 +4003,13 @@ document.addEventListener('click', function(e) {
 
     case 'show-module':
       showModule(el.dataset.module);
+      break;
+
+    /* On this demo the Accounts & Deposits card is a door to the documents,
+       not to the module's own screens: the screens live in Bancatola, and two
+       routes to two different places from one card only confuses. */
+    case 'show-artifacts':
+      showArtifacts(el.dataset.module);
       break;
 
     // Bancatola is its own app, not a module page: it takes over the viewport
